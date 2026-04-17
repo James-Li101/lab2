@@ -1,0 +1,81 @@
+#!/bin/bash
+
+# Compile
+mygcc histo.c -o histo
+testing.sh: line 4: mygcc: command not found
+
+# Test 1: Basic input within single bin size
+echo "=== Test 1: Basic input within range ==="
+=== Test 1: Basic input within range ===
+echo "3 -4 5 1 7 0 8 0 15 12 3 5 3 3 3 3 3" | ./histo
+testing.sh: line 8: ./histo: No such file or directory
+
+# Test 2: Input that causes one doubling
+echo "=== Test 2: One doubling ==="
+=== Test 2: One doubling ===
+echo "3 5 1 7 0 8 0 15 12 3 5 18 19 20 30 7 12" | ./histo
+testing.sh: line 12: ./histo: No such file or directory
+
+# Test 3: Input that causes multiple doublings
+echo "=== Test 3: Multiple doublings ==="
+=== Test 3: Multiple doublings ===
+echo "150" | ./histo
+testing.sh: line 16: ./histo: No such file or directory
+
+# Test 4: Input that causes immediate large doubling
+echo "=== Test 4: Large jump ==="
+=== Test 4: Large jump ===
+echo "1 2 3 1000" | ./histo
+testing.sh: line 20: ./histo: No such file or directory
+
+# Test 5: All zeros
+echo "=== Test 5: All zeros ==="
+=== Test 5: All zeros ===
+echo "0 0 0 0 0" | ./histo
+testing.sh: line 24: ./histo: No such file or directory
+
+# Test 6: Negative numbers ignored
+echo "=== Test 6: Negative numbers ignored ==="
+=== Test 6: Negative numbers ignored ===
+echo "-1 -5 -100 3 5" | ./histo
+testing.sh: line 28: ./histo: No such file or directory
+
+# Test 7: Using bash range syntax
+echo "=== Test 7: Range 1-16 with 150 ==="
+=== Test 7: Range 1-16 with 150 ===
+echo {1..16} 150 | ./histo
+testing.sh: line 32: ./histo: No such file or directory
+
+# Test 8: Single number
+echo "=== Test 8: Single number ==="
+=== Test 8: Single number ===
+echo "7" | ./histo
+testing.sh: line 36: ./histo: No such file or directory
+
+# Test 9: Empty input
+echo "=== Test 9: Empty input ==="
+=== Test 9: Empty input ===
+echo "" | ./histo
+testing.sh: line 40: ./histo: No such file or directory
+
+# Test 10: Numbers from file
+echo "=== Test 10: Input from file ==="
+=== Test 10: Input from file ===
+echo "10 20 30 40 50 60 70 80" > test_input.txt
+./histo < test_input.txt
+testing.sh: line 45: ./histo: No such file or directory
+
+# Test 11: Large dataset using pipe
+echo "=== Test 11: Large dataset ==="
+=== Test 11: Large dataset ===
+echo {1..100} | ./histo
+testing.sh: line 49: ./histo: No such file or directory
+
+# Test 12: All same number
+echo "=== Test 12: All same number ==="
+=== Test 12: All same number ===
+echo "5 5 5 5 5 5 5 5 5 5" | ./histo
+testing.sh: line 53: ./histo: No such file or directory
+
+# Cleanup
+rm -f histo test_input.txt
