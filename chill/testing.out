@@ -1,0 +1,83 @@
+#!/bin/bash
+# testing.sh - test cases for chill.c
+# Run with: bash -v testing.sh >& testing.out
+
+# zero arguments: should print the full table
+./chill
+testing.sh: line 6: ./chill: No such file or directory
+
+# one argument (integer)
+./chill 32
+testing.sh: line 9: ./chill: No such file or directory
+
+# one argument (floating-point)
+./chill 32.5
+testing.sh: line 12: ./chill: No such file or directory
+
+# two arguments (integer temp, integer wind)
+./chill 32 10
+testing.sh: line 15: ./chill: No such file or directory
+
+# two arguments (floating-point both)
+./chill 32.5 10.5
+testing.sh: line 18: ./chill: No such file or directory
+
+# lowest valid temperature in the table range
+./chill -10
+testing.sh: line 21: ./chill: No such file or directory
+
+# wind at exact minimum allowed value
+./chill 10 0.5
+testing.sh: line 24: ./chill: No such file or directory
+
+# temp just under the upper limit (49.9)
+./chill 49.9
+testing.sh: line 27: ./chill: No such file or directory
+
+# temp exactly at upper limit (50): should error, exit non-zero
+./chill 50
+testing.sh: line 30: ./chill: No such file or directory
+echo "Exit status: $?"
+Exit status: 127
+
+# temp too high: should error, exit non-zero
+./chill 55
+testing.sh: line 34: ./chill: No such file or directory
+echo "Exit status: $?"
+Exit status: 127
+
+# temp too low (at boundary -99): should error, exit non-zero
+./chill -99
+testing.sh: line 38: ./chill: No such file or directory
+echo "Exit status: $?"
+Exit status: 127
+
+# temp too low (below -99): should error, exit non-zero
+./chill -100
+testing.sh: line 42: ./chill: No such file or directory
+echo "Exit status: $?"
+Exit status: 127
+
+# wind exactly 0: should error, exit non-zero
+./chill 10 0
+testing.sh: line 46: ./chill: No such file or directory
+echo "Exit status: $?"
+Exit status: 127
+
+# negative wind: should error, exit non-zero
+./chill 10 -5
+testing.sh: line 50: ./chill: No such file or directory
+echo "Exit status: $?"
+Exit status: 127
+
+# too many arguments: should print usage, exit non-zero
+./chill 10 5 extra
+testing.sh: line 54: ./chill: No such file or directory
+echo "Exit status: $?"
+Exit status: 127
+
+# verify successful runs exit with status 0
+./chill 32.5 10
+testing.sh: line 58: ./chill: No such file or directory
+echo "Exit status: $?"
+Exit status: 127
